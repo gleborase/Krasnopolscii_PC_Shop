@@ -7,7 +7,7 @@ import {
 } from "../api/adminContentApi";
 import { getErrorMessage } from "../api/http";
 
-export function useApiResource(loader) {
+function useApiResource(loader) {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);

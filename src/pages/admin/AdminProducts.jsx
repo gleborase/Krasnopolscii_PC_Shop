@@ -5,8 +5,10 @@ import { Search, Package, Plus, Pencil, Trash2 } from "lucide-react";
 import { useProducts } from "../../hooks/useProducts";
 import { useCategories } from "../../hooks/useCategories";
 import ErrorMessage from "../../components/UI/ErrorMessage";
+import LoadingMessage from "../../components/UI/LoadingMessage";
 import { getCategoryName } from "../../utils/productCategories";
 import { getErrorMessage } from "../../api/http";
+import { formatPrice } from "../../utils/formatPrice";
 
 function AdminProducts() {
   const [search, setSearch] = useState("");
@@ -110,9 +112,7 @@ function AdminProducts() {
       )}
 
       {isLoading ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
-          Загрузка товаров...
-        </div>
+        <LoadingMessage>Загрузка товаров...</LoadingMessage>
       ) : error ? (
         <ErrorMessage message={error} onRetry={retryLoading} />
       ) : (
@@ -159,7 +159,7 @@ function AdminProducts() {
                   </td>
 
                   <td className="px-5 py-4 font-semibold text-gray-900">
-                    {product.price.toLocaleString("ru-RU")} ₽
+                    {formatPrice(product.price)}
                   </td>
 
                   <td className="px-5 py-4">{product.quantity ?? "—"}</td>

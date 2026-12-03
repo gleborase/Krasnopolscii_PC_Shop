@@ -1,12 +1,20 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import AdminPageHeader from "../../components/Admin/AdminPageHeader";
 import ProductForm from "../../components/Admin/Products/ProductForm";
 import ErrorMessage from "../../components/UI/ErrorMessage";
+import LoadingMessage from "../../components/UI/LoadingMessage";
+import SuccessPanel from "../../components/UI/SuccessPanel";
+import {
+  accentButtonClass,
+  primaryButtonClass,
+  secondaryButtonClass,
+} from "../../components/UI/buttonStyles";
 import { createProduct } from "../../api/productsApi";
 import { getErrorMessage } from "../../api/http";
 import { useCategories } from "../../hooks/useCategories";
 import { getCategoryName } from "../../utils/productCategories";
+import { formatPrice } from "../../utils/formatPrice";
 
 function AdminAddProduct() {
   const { categories, isLoading, error, refetch } = useCategories();
@@ -29,34 +37,19 @@ function AdminAddProduct() {
 
   return (
     <section className="space-y-6">
-      <div>
-        <Link
-          to="/admin/products"
-          className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-gray-900"
-        >
-          <ArrowLeft size={16} />
-          К списку товаров
-        </Link>
-
-        <h2 className="text-xl font-bold text-gray-900">Добавление товара</h2>
-        <p className="mt-1 text-sm text-gray-500">
-          Заполните данные нового товара интернет-магазина PC Shop
-        </p>
-      </div>
+      <AdminPageHeader
+        title="Добавление товара"
+        description="Заполните данные нового товара интернет-магазина PC Shop"
+        backTo="/admin/products"
+        backLabel="К списку товаров"
+      />
 
       {isLoading ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
-          Загрузка категорий...
-        </div>
+        <LoadingMessage>Загрузка категорий...</LoadingMessage>
       ) : error ? (
         <ErrorMessage message={error} onRetry={refetch} />
       ) : savedProduct ? (
-        <div
-          role="status"
-          className="space-y-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-6"
-        >
-          <h3 className="font-bold text-emerald-400">Товар добавлен в каталог</h3>
-
+        <SuccessPanel title="Товар добавлен в каталог">
           {savedProduct.image && (
             <img
               src={savedProduct.image}
@@ -83,7 +76,7 @@ function AdminAddProduct() {
             <div>
               <dt className="text-gray-500">Стоимость</dt>
               <dd className="font-medium text-gray-900">
-                {savedProduct.price.toLocaleString("ru-RU")} ₽
+                {formatPrice(savedProduct.price)}
               </dd>
             </div>
             <div>
@@ -102,27 +95,21 @@ function AdminAddProduct() {
           </dl>
 
           <div className="flex flex-wrap gap-3">
-            <Link
-              to="/admin/products"
-              className="rounded-lg bg-emerald-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-800"
-            >
+            <Link to="/admin/products" className={primaryButtonClass}>
               К списку товаров
             </Link>
-            <Link
-              to={savedProduct.path}
-              className="rounded-lg bg-emerald-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-800"
-            >
+            <Link to={savedProduct.path} className={secondaryButtonClass}>
               Открыть в каталоге
             </Link>
             <button
               type="button"
               onClick={() => setSavedProduct(null)}
-              className="rounded-lg bg-emerald-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-800"
+              className={accentButtonClass}
             >
               Добавить ещё
             </button>
           </div>
-        </div>
+        </SuccessPanel>
       ) : (
         <ProductForm
           categories={categories}

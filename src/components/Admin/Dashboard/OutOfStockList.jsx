@@ -1,6 +1,5 @@
 import { getOutOfStock } from "../../../utils/dashboardDetails";
-
-const formatPrice = (price) => `${(Number(price) || 0).toLocaleString("ru-RU")} ₽`;
+import { formatPrice } from "../../../utils/formatPrice";
 
 function OutOfStockList({ products }) {
   const { items, total } = getOutOfStock(products);

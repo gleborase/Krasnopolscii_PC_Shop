@@ -1,4 +1,5 @@
 import ErrorMessage from "../../components/UI/ErrorMessage";
+import LoadingMessage from "../../components/UI/LoadingMessage";
 import { useCustomers } from "../../hooks/useAdminContent";
 
 function AdminCustomers() {
@@ -13,9 +14,7 @@ function AdminCustomers() {
       </div>
 
       {isLoading ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
-          Загрузка покупателей...
-        </div>
+        <LoadingMessage>Загрузка покупателей...</LoadingMessage>
       ) : error ? (
         <ErrorMessage message={error} onRetry={refetch} />
       ) : (

@@ -1,4 +1,5 @@
 import { getAmountByStatus } from "../../../utils/dashboardDetails";
+import { formatPrice } from "../../../utils/formatPrice";
 
 const statusColors = {
   "Выполнен": "bg-emerald-400",
@@ -31,7 +32,7 @@ function StatusAmounts({ orders }) {
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="text-gray-600">{status}</span>
                 <span className="font-semibold text-gray-900">
-                  {amount.toLocaleString("ru-RU")} ₽
+                  {formatPrice(amount)}
                 </span>
               </div>
               <div
@@ -61,7 +62,7 @@ function StatusAmounts({ orders }) {
       <div className="mt-6 flex justify-between border-t border-gray-100 pt-4 text-sm">
         <span className="font-medium text-gray-600">Общая сумма</span>
         <span className="font-bold text-gray-900">
-          {totalAmount.toLocaleString("ru-RU")} ₽
+          {formatPrice(totalAmount)}
         </span>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { getRecentOrders } from "../../../utils/dashboardDetails";
 import { STATUS_STYLES } from "../../../utils/orderStatuses";
+import { formatPrice } from "../../../utils/formatPrice";
 
 function RecentOrders({ orders }) {
   const recentOrders = getRecentOrders(orders);
@@ -54,7 +55,7 @@ function RecentOrders({ orders }) {
 
               <div className="flex items-center justify-between gap-3 sm:justify-end">
                 <span className="text-sm font-semibold text-gray-900">
-                  {(Number(order.amount) || 0).toLocaleString("ru-RU")} ₽
+                  {formatPrice(order.amount)}
                 </span>
                 <span
                   className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${

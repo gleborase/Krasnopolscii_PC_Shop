@@ -3,6 +3,7 @@ import { Tags, Package, Plus, X } from "lucide-react";
 import { useProducts } from "../../hooks/useProducts";
 import CategoriesTable from "../../components/Admin/Categories/CategoriesTable";
 import ErrorMessage from "../../components/UI/ErrorMessage";
+import LoadingMessage from "../../components/UI/LoadingMessage";
 import { useCategories } from "../../hooks/useCategories";
 import { getErrorMessage } from "../../api/http";
 
@@ -205,9 +206,7 @@ function AdminCategories() {
         )}
 
         {isLoading || isProductsLoading ? (
-          <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
-            Загрузка категорий...
-          </div>
+          <LoadingMessage>Загрузка категорий...</LoadingMessage>
         ) : loadError ? (
           <ErrorMessage message={loadError} onRetry={refetch} />
         ) : productsError ? (

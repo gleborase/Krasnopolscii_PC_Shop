@@ -1,6 +1,6 @@
 import { useReducer } from "react";
 
-export const initialFilters = {
+const initialFilters = {
   categories: [],
   brands: [],
   minPrice: "",
@@ -38,7 +38,7 @@ function applyFilterAction(state, action) {
   }
 }
 
-export function filtersReducer(state, action) {
+function filtersReducer(state, action) {
   if (action.type === "setPage") return { ...state, page: action.value };
   if (action.type === "reset") return initialFilters;
 

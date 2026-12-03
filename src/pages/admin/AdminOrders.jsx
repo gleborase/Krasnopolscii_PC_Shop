@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import OrdersTable from "../../components/Admin/Orders/OrdersTable";
 import OrdersToolbar from "../../components/Admin/Orders/OrdersToolbar";
 import ErrorMessage from "../../components/UI/ErrorMessage";
+import LoadingMessage from "../../components/UI/LoadingMessage";
 import { useOrderFilters } from "../../hooks/useOrderFilters";
 import { useAdminOrders } from "../../hooks/useAdminOrders";
 import { sortOrdersNewestFirst } from "../../utils/dashboardDetails";
@@ -44,9 +45,7 @@ function AdminOrders() {
       </div>
 
       {isLoading ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
-          Загрузка заказов...
-        </div>
+        <LoadingMessage>Загрузка заказов...</LoadingMessage>
       ) : error ? (
         <ErrorMessage message={error} onRetry={refetch} />
       ) : (

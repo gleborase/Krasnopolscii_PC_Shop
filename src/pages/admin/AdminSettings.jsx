@@ -1,4 +1,5 @@
 import ErrorMessage from "../../components/UI/ErrorMessage";
+import LoadingMessage from "../../components/UI/LoadingMessage";
 import { useSettings } from "../../hooks/useAdminContent";
 
 function AdminSettings() {
@@ -13,9 +14,7 @@ function AdminSettings() {
       </div>
 
       {isLoading ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
-          Загрузка настроек...
-        </div>
+        <LoadingMessage>Загрузка настроек...</LoadingMessage>
       ) : error ? (
         <ErrorMessage message={error} onRetry={refetch} />
       ) : (

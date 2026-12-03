@@ -1,6 +1,6 @@
 import { getOrderStatus } from "./filterOrders";
 
-export const ORDER_STATUSES = ["В обработке", "Ожидает оплаты", "Выполнен"];
+const ORDER_STATUSES = ["В обработке", "Ожидает оплаты", "Выполнен"];
 
 export const STATUS_STYLES = {
   "Выполнен": "bg-emerald-500/15 text-emerald-400",

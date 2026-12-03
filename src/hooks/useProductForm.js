@@ -4,12 +4,6 @@ import {
   validateProduct,
 } from "../utils/validateProduct";
 
-export const initialProductForm = {
-  values: initialProductValues,
-  touched: {},
-  submitted: false,
-};
-
 function createProductFormState(values = initialProductValues) {
   return {
     values: { ...initialProductValues, ...values },
@@ -18,7 +12,7 @@ function createProductFormState(values = initialProductValues) {
   };
 }
 
-export function productFormReducer(state, action) {
+function productFormReducer(state, action) {
   switch (action.type) {
     case "change":
       return {
@@ -66,9 +60,7 @@ export function useProductForm({
   const errors = validateProduct(state.values, { requireImage });
 
   function getError(field) {
-    return state.submitted || state.touched[field]
-      ? errors[field]
-      : undefined;
+    return state.submitted || state.touched[field] ? errors[field] : undefined;
   }
 
   function reset() {

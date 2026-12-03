@@ -1,13 +1,7 @@
 import { useRef, useState } from "react";
 import { useProductForm } from "../../../hooks/useProductForm";
-import {
-  checkImageFile,
-  readProductImage,
-} from "../../../utils/imageFile";
-import {
-  PRODUCT_LIMITS,
-  buildProduct,
-} from "../../../utils/validateProduct";
+import { checkImageFile, readProductImage } from "../../../utils/imageFile";
+import { PRODUCT_LIMITS, buildProduct } from "../../../utils/validateProduct";
 
 const inputClass =
   "w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-gray-400";
@@ -107,8 +101,7 @@ function ProductForm({
       const image = await readProductImage(file);
       dispatch({ type: "setImage", image, imageName: file.name });
     } catch (error) {
-      const detail =
-        error instanceof Error ? ` ${error.message}` : "";
+      const detail = error instanceof Error ? ` ${error.message}` : "";
       setFileError(`Не удалось обработать фото.${detail}`);
     } finally {
       setIsReadingImage(false);
@@ -224,12 +217,12 @@ function ProductForm({
         />
       </Field>
 
-      <Field
-        id="product-brand"
-        label="Бренд"
-        error={getError("brand")}
-      >
-        <input type="text" placeholder="Например, Samsung" {...fieldProps("brand")} />
+      <Field id="product-brand" label="Бренд" error={getError("brand")}>
+        <input
+          type="text"
+          placeholder="Например, Samsung"
+          {...fieldProps("brand")}
+        />
       </Field>
 
       <fieldset className="space-y-3">
@@ -328,9 +321,7 @@ function ProductForm({
               disabled={isBusy}
               placeholder="https://example.com/product.jpg"
               aria-invalid={imageError ? "true" : "false"}
-              aria-describedby={
-                imageError ? "product-image-error" : undefined
-              }
+              aria-describedby={imageError ? "product-image-error" : undefined}
               className={`${inputClass} ${
                 imageError ? "border-red-400" : "border-gray-200"
               } disabled:opacity-50`}
