@@ -4,8 +4,8 @@ const API_URL = (
 const TIMEOUT_MS = 8000;
 
 export class ApiError extends Error {
-  constructor(status) {
-    super(`Ошибка HTTP: ${status}`);
+  constructor(status, message) {
+    super(message || `Ошибка HTTP: ${status}`);
     this.name = "ApiError";
     this.status = status;
   }
@@ -40,8 +40,10 @@ export function getErrorMessage(err) {
     if (err.status >= 500) {
       return `Ошибка на стороне сервера (${err.status}). Попробуйте позже.`;
     }
-    return `Сервер отклонил запрос (${err.status}).`;
+    return err.message.startsWith("Ошибка HTTP:")
+      ? `Сервер отклонил запрос (${err.status}).`
+      : err.message;
   }
 
-  return "Не удалось подключиться к серверу. Запустите json-server командой npm run api.";
+  return "Не удалось подключиться к серверу. Запустите проект командой npm run dev.";
 }

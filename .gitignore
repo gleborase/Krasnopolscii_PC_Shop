@@ -82,6 +82,7 @@ out
 .nuxt
 dist
 .output
+/public/images/products/product-*
 
 # Gatsby files
 .cache/
