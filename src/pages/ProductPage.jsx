@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useProduct } from "../hooks/useProduct";
 import ProductPrice from "../components/Products/ProductPrice";
@@ -9,6 +9,7 @@ import { getCategoryName } from "../utils/productCategories";
 
 function ProductPage() {
   const { id } = useParams();
+  const location = useLocation();
   const {
     product,
     isLoading: isProductLoading,
@@ -28,7 +29,12 @@ function ProductPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 md:px-6">
       <Link
-        to="/products"
+        to={location.state?.from ?? "/products"}
+        state={
+          location.state?.catalogFilters
+            ? { catalogFilters: location.state.catalogFilters }
+            : undefined
+        }
         className="mb-6 inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-950"
       >
         <ArrowLeft className="size-4" />В каталог
@@ -50,7 +56,7 @@ function ProductPage() {
           <img
             src={product.image}
             alt={product.title}
-            className="h-80 w-full rounded-xl object-cover"
+            className="aspect-square w-full rounded-xl bg-white object-contain"
           />
 
           <div className="flex flex-col gap-3">
@@ -59,10 +65,18 @@ function ProductPage() {
             </p>
             <h1 className="text-3xl font-semibold text-gray-900">{product.title}</h1>
             <ProductPrice price={product.price} />
+            <p
+              className={`text-sm font-medium ${
+                product.inStock ? "text-emerald-400" : "text-gray-500"
+              }`}
+            >
+              {product.inStock ? "В наличии" : "Нет в наличии"}
+            </p>
             <p className="mt-2 text-sm text-gray-500">{product.description}</p>
             <button
               type="button"
-              className="mt-4 w-fit rounded-lg bg-emerald-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-800"
+              disabled={!product.inStock}
+              className="mt-4 w-fit rounded-lg bg-emerald-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-emerald-900"
             >
               В корзину
             </button>

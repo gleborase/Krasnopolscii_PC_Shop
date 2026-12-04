@@ -1,5 +1,5 @@
 
-import { Bell, Menu, Search } from "lucide-react";
+import { Bell, Menu } from "lucide-react";
 
 function Header({ section, onMenuClick }) {
   return (
@@ -25,16 +25,6 @@ function Header({ section, onMenuClick }) {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-4">
-        <label className="hidden items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 sm:flex">
-          <Search size={17} className="text-gray-500" />
-          <input
-            type="search"
-            placeholder="Поиск..."
-            aria-label="Поиск в панели"
-            className="w-28 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-500 md:w-40"
-          />
-        </label>
-
         <button
           type="button"
           aria-label="Уведомления"

@@ -43,7 +43,7 @@ export function useCategories() {
   }
 
   async function addCategory(name) {
-    const created = await createCategory({ name, count: 0 });
+    const created = await createCategory({ name });
     setCategories((prev) => [...prev, created]);
   }
 

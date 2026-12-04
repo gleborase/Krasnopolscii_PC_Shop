@@ -11,7 +11,7 @@ function getProductsWord(count) {
   return "товаров";
 }
 
-function ProductsGrid({ products, categories, total, onReset }) {
+function ProductsGrid({ products, categories, total, onReset, linkState }) {
   const count = total ?? products.length;
   if (products.length === 0) {
     return (
@@ -47,6 +47,7 @@ function ProductsGrid({ products, categories, total, onReset }) {
             price={item.price}
             path={item.path}
             inStock={item.inStock}
+            linkState={linkState}
           />
         ))}
       </div>

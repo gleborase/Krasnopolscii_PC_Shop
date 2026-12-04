@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import FiltersPanel from "../components/Catalog/FiltersPanel";
 import ActiveFilters from "../components/Catalog/ActiveFilters";
@@ -16,9 +16,43 @@ import { getBrands, getCounts } from "../utils/catalogStats";
 
 const PAGE_SIZE = 6;
 
+function areFiltersEqual(first, second) {
+  if (!first) return false;
+
+  return (
+    first.minPrice === second.minPrice &&
+    first.maxPrice === second.maxPrice &&
+    first.inStockOnly === second.inStockOnly &&
+    first.popularOnly === second.popularOnly &&
+    first.sortType === second.sortType &&
+    first.page === second.page &&
+    ["categories", "brands"].every(
+      (key) =>
+        Array.isArray(first[key]) &&
+        first[key].length === second[key].length &&
+        first[key].every((value, index) => value === second[key][index]),
+    )
+  );
+}
+
 function CatalogPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const { products, isLoading, error, refetch } = useProducts();
-  const { filters, dispatch, activeCount } = useCatalogFilters();
+  const initialCategories = [
+    ...new Set(
+      searchParams
+        .getAll("category")
+        .map(Number)
+        .filter((categoryId) => Number.isSafeInteger(categoryId) && categoryId > 0),
+    ),
+  ];
+  const restoredFilters = location.state?.catalogFilters;
+  const initialFilters = restoredFilters ?? {
+    categories: initialCategories,
+  };
+  const { filters, dispatch, activeCount } = useCatalogFilters(initialFilters);
   const {
     categories,
     isLoading: isCategoriesLoading,
@@ -27,8 +61,19 @@ function CatalogPage() {
   } = useCategories();
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
-  const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
+
+  useEffect(() => {
+    if (areFiltersEqual(location.state?.catalogFilters, filters)) return;
+
+    navigate(`${location.pathname}${location.search}${location.hash}`, {
+      replace: true,
+      state: {
+        ...location.state,
+        catalogFilters: filters,
+      },
+    });
+  }, [filters, location, navigate]);
 
   const brands = useMemo(() => getBrands(products), [products]);
   const counts = useMemo(() => getCounts(products), [products]);
@@ -46,7 +91,13 @@ function CatalogPage() {
   );
 
   function setQuery(value) {
-    setSearchParams(value ? { q: value } : {}, { replace: true });
+    const nextParams = new URLSearchParams(searchParams);
+    if (value) {
+      nextParams.set("q", value);
+    } else {
+      nextParams.delete("q");
+    }
+    setSearchParams(nextParams, { replace: true, state: location.state });
     dispatch({ type: "setPage", value: 1 });
   }
 
@@ -57,7 +108,7 @@ function CatalogPage() {
 
   function resetAll() {
     dispatch({ type: "reset" });
-    setSearchParams({}, { replace: true });
+    setSearchParams({}, { replace: true, state: location.state });
   }
 
   function retryLoading() {
@@ -126,6 +177,10 @@ function CatalogPage() {
                 categories={categories}
                 total={visibleProducts.length}
                 onReset={resetAll}
+                linkState={{
+                  from: `${location.pathname}${location.search}${location.hash}`,
+                  catalogFilters: filters,
+                }}
               />
               <Pagination
                 page={currentPage}

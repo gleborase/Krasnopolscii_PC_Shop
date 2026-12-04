@@ -2,43 +2,35 @@
   "categories": [
     {
       "id": 1,
-      "name": "Видеокарты",
-      "count": 2
+      "name": "Видеокарты"
     },
     {
       "id": 2,
-      "name": "Накопители",
-      "count": 1
+      "name": "Накопители"
     },
     {
       "id": 3,
-      "name": "Процессоры",
-      "count": 3
+      "name": "Процессоры"
     },
     {
       "id": 4,
-      "name": "Блоки питания",
-      "count": 1
+      "name": "Блоки питания"
     },
     {
       "id": 5,
-      "name": "Оперативная память",
-      "count": 2
+      "name": "Оперативная память"
     },
     {
       "id": 6,
-      "name": "Системы охлаждения",
-      "count": 1
+      "name": "Системы охлаждения"
     },
     {
       "id": 7,
-      "name": "Корпуса",
-      "count": 1
+      "name": "Корпуса"
     },
     {
       "id": 8,
-      "name": "Материнские платы",
-      "count": 1
+      "name": "Материнские платы"
     }
   ],
   "products": [
@@ -287,10 +279,6 @@
           {
             "label": "Вход",
             "path": "/login"
-          },
-          {
-            "label": "Регистрация",
-            "path": "/register"
           }
         ]
       },
@@ -343,25 +331,25 @@
         "id": 1,
         "title": "Видеокарты",
         "image": "/images/categories/gpu.jpg",
-        "path": "/categories/gpu"
+        "path": "/products?category=1"
       },
       {
         "id": 2,
         "title": "Процессоры",
         "image": "/images/categories/cpu.jpg",
-        "path": "/categories/cpu"
+        "path": "/products?category=3"
       },
       {
         "id": 3,
         "title": "Оперативная память",
         "image": "/images/categories/ram.jpg",
-        "path": "/categories/ram"
+        "path": "/products?category=5"
       },
       {
         "id": 4,
         "title": "Блоки питания",
         "image": "/images/categories/psu.jpg",
-        "path": "/categories/psu"
+        "path": "/products?category=4"
       }
     ]
   },

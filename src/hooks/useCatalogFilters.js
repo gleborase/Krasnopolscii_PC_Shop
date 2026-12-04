@@ -57,8 +57,17 @@ export function getActiveCount(filters) {
   );
 }
 
-export function useCatalogFilters() {
-  const [filters, dispatch] = useReducer(filtersReducer, initialFilters);
+export function useCatalogFilters(initialValues = {}) {
+  const [filters, dispatch] = useReducer(
+    filtersReducer,
+    initialValues,
+    (values) => ({
+      ...initialFilters,
+      ...values,
+      categories: Array.isArray(values.categories) ? values.categories : [],
+      brands: Array.isArray(values.brands) ? values.brands : [],
+    }),
+  );
 
   return { filters, dispatch, activeCount: getActiveCount(filters) };
 }
