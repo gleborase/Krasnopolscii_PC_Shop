@@ -31,6 +31,7 @@ function ProductsSection({ products, categories, isLoading, error, onRetry }) {
                 image={item.image}
                 price={item.price}
                 path={item.path}
+                inStock={item.inStock}
               />
             ))}
           </div>
