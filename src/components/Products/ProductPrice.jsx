@@ -1,8 +1,13 @@
 import { formatPrice } from "../../utils/formatPrice";
 
-function ProductPrice({ price }) {
+const sizes = {
+  card: "text-2xl font-bold",
+  page: "text-4xl font-bold",
+};
+
+function ProductPrice({ price, size = "card" }) {
   return (
-    <span className="text-lg font-medium text-gray-950">
+    <span className={`${sizes[size]} text-gray-950`}>
       {formatPrice(price)}
     </span>
   );

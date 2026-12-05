@@ -60,23 +60,23 @@ function ProductPage() {
           />
 
           <div className="flex flex-col gap-3">
-            <p className="text-xs uppercase tracking-[0.15em] text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-600">
               {getCategoryName(product.categoryId, categoryData.categories)}
             </p>
             <h1 className="text-3xl font-semibold text-gray-900">{product.title}</h1>
-            <ProductPrice price={product.price} />
+            <ProductPrice price={product.price} size="page" />
             <p
-              className={`text-sm font-medium ${
-                product.inStock ? "text-emerald-400" : "text-gray-500"
+              className={`text-lg font-semibold ${
+                product.inStock ? "text-emerald-400" : "text-amber-400"
               }`}
             >
               {product.inStock ? "В наличии" : "Нет в наличии"}
             </p>
-            <p className="mt-2 text-sm text-gray-500">{product.description}</p>
+            <p className="mt-2 text-lg leading-7 text-gray-700">{product.description}</p>
             <button
               type="button"
               disabled={!product.inStock}
-              className="mt-4 w-fit rounded-lg bg-emerald-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-emerald-900"
+              className="mt-4 w-fit rounded-lg bg-emerald-900 px-6 py-3 text-base font-medium text-white transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-emerald-900"
             >
               В корзину
             </button>

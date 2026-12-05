@@ -1,3 +1,4 @@
+import { CHART_BAR_COLORS } from "../../../utils/uiColors";
 import { getAmountByDate } from "../../../utils/dashboardDetails";
 
 function OrdersChart({ orders }) {
@@ -26,7 +27,7 @@ function OrdersChart({ orders }) {
       ) : (
         <div className="flex min-h-52 flex-1 flex-col gap-2 px-2">
           <div className="flex min-h-0 flex-1 items-stretch justify-around gap-4 border-b border-gray-200 pt-5">
-            {chartData.map((item) => {
+            {chartData.map((item, index) => {
               const height = (item.amount / maxAmount) * 100;
               const formattedAmount = item.amount.toLocaleString("ru-RU");
 
@@ -43,7 +44,9 @@ function OrdersChart({ orders }) {
                       {formattedAmount} ₽
                     </span>
                     <div
-                      className="w-full rounded-t-lg bg-emerald-800 transition-all"
+                      className={`w-full rounded-t-lg transition-all ${
+                        CHART_BAR_COLORS[index % CHART_BAR_COLORS.length]
+                      }`}
                       style={{ height: `${height}%` }}
                       title={`${item.date}: ${formattedAmount} ₽`}
                     />

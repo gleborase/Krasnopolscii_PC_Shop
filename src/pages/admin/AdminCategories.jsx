@@ -6,6 +6,7 @@ import ErrorMessage from "../../components/UI/ErrorMessage";
 import LoadingMessage from "../../components/UI/LoadingMessage";
 import { useCategories } from "../../hooks/useCategories";
 import { getErrorMessage } from "../../api/http";
+import { ICON_TONES } from "../../utils/uiColors";
 
 function AdminCategories() {
   const {
@@ -158,7 +159,7 @@ function AdminCategories() {
               Категории
             </p>
 
-            <span className="rounded-xl bg-emerald-900/10 p-3 text-emerald-900">
+            <span className={`rounded-xl p-3 ${ICON_TONES.sky}`}>
               <Tags size={21} />
             </span>
           </div>
@@ -174,7 +175,7 @@ function AdminCategories() {
               Товары в каталоге
             </p>
 
-            <span className="rounded-xl bg-emerald-900/10 p-3 text-emerald-900">
+            <span className={`rounded-xl p-3 ${ICON_TONES.amber}`}>
               <Package size={21} />
             </span>
           </div>

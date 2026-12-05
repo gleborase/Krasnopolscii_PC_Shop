@@ -1,3 +1,4 @@
+import { CHART_BAR_COLORS } from "../../../utils/uiColors";
 
 function CategoryChart({ categories, products }) {
   const chartData = categories.map((category) => {
@@ -28,7 +29,7 @@ function CategoryChart({ categories, products }) {
       </div>
 
       <div className="space-y-4">
-        {chartData.map((item) => (
+        {chartData.map((item, index) => (
           <div key={item.name}>
             <div className="mb-1 flex justify-between gap-3 text-sm">
               <span className="text-gray-600">
@@ -42,7 +43,9 @@ function CategoryChart({ categories, products }) {
 
             <div className="h-2 overflow-hidden rounded-full bg-gray-100">
               <div
-                className="h-full rounded-full bg-emerald-800 transition-all"
+                className={`h-full rounded-full transition-all ${
+                  CHART_BAR_COLORS[index % CHART_BAR_COLORS.length]
+                }`}
                 style={{
                   width: `${(item.count / maxCount) * 100}%`,
                 }}

@@ -13,7 +13,7 @@ function OutOfStockList({ products }) {
             Товары, требующие пополнения
           </p>
         </div>
-        <span className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700">
+        <span className="rounded-lg bg-rose-800 px-3 py-1.5 text-xs font-semibold text-gray-950">
           Всего: {total}
         </span>
       </div>

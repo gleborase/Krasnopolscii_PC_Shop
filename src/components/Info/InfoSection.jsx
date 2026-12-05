@@ -2,7 +2,13 @@ import { RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import InfoBlock from "./InfoBlock";
 import { useSiteData } from "../../hooks/useAdminContent";
 
-const infoIcons = { Truck, ShieldCheck, RotateCcw };
+const infoIcons = {
+  Truck: { icon: Truck, tone: "sky" },
+  ShieldCheck: { icon: ShieldCheck, tone: "emerald" },
+  RotateCcw: { icon: RotateCcw, tone: "amber" },
+};
+
+const defaultInfoIcon = { icon: ShieldCheck, tone: "emerald" };
 
 function InfoSection() {
   const { data } = useSiteData();
@@ -16,7 +22,7 @@ function InfoSection() {
           {infoBlocks.map((block) => (
             <InfoBlock
               key={block.id}
-              icon={infoIcons[block.icon] ?? ShieldCheck}
+              {...(infoIcons[block.icon] ?? defaultInfoIcon)}
               title={block.title}
               text={block.text}
             />

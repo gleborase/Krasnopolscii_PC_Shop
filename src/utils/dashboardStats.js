@@ -19,24 +19,28 @@ export function getDashboardStats({ products, categories, orders, customers }) {
       value: `${formatNumber(revenue)} ₽`,
       hint: `Выполнено заказов: ${completedOrders.length} из ${orders.length}`,
       icon: CreditCard,
+      tone: "emerald",
     },
     {
       label: "Заказы",
       value: formatNumber(orders.length),
       hint: `В работе: ${orders.length - completedOrders.length}`,
       icon: ShoppingBag,
+      tone: "sky",
     },
     {
       label: "Товары",
       value: formatNumber(products.length),
       hint: `В наличии: ${inStock} · категорий: ${categories.length}`,
       icon: Package,
+      tone: "amber",
     },
     {
       label: "Покупатели",
       value: formatNumber(customers.length),
       hint: `Активных: ${activeCustomers}`,
       icon: Users,
+      tone: "rose",
     },
   ];
 }

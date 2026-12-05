@@ -11,7 +11,7 @@ function ProductCard({
   linkState,
 }) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
+    <article className="group overflow-hidden rounded-2xl border border-gray-400/40 bg-gray-50 shadow-lg shadow-black/30 transition duration-200 hover:border-emerald-800/60">
       <Link to={path} state={linkState} className="block overflow-hidden">
         <div className="relative aspect-square">
           <img
@@ -28,17 +28,27 @@ function ProductCard({
       </Link>
 
       <div className="space-y-3 p-4">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-gray-500">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-600">
           {category}
         </p>
 
-        <Link to={path} state={linkState} className="block text-base font-medium leading-6 text-gray-900 hover:text-emerald-900">
+        <Link
+          to={path}
+          state={linkState}
+          className="block text-lg font-semibold leading-7 text-gray-900 hover:text-emerald-900"
+        >
           {title}
         </Link>
 
         <div className="flex items-center justify-between gap-3">
           <ProductPrice price={price} />
-          <span className={inStock ? "text-xs font-medium text-emerald-400" : "text-xs font-medium text-gray-500"}>
+          <span
+            className={
+              inStock
+                ? "text-sm font-semibold text-emerald-400"
+                : "text-sm font-semibold text-amber-400"
+            }
+          >
             {inStock ? "В наличии" : "Под заказ"}
           </span>
         </div>
@@ -46,7 +56,7 @@ function ProductCard({
         <Link
           to={path}
           state={linkState}
-          className="inline-flex items-center rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-emerald-900 hover:text-emerald-900"
+          className="inline-flex items-center rounded-lg border border-gray-400/50 px-4 py-2.5 text-base font-medium text-gray-800 transition-colors hover:border-emerald-900 hover:text-emerald-900"
         >
           Подробнее
         </Link>

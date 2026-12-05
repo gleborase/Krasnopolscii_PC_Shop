@@ -4,7 +4,7 @@ function LoadingSkeleton() {
       {Array.from({ length: 6 }, (_, index) => (
         <div
           key={index}
-          className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white"
+          className="flex flex-col overflow-hidden rounded-xl border border-gray-400/40 bg-gray-50"
         >
           <div className="h-48 w-full animate-pulse bg-gray-200" />
           <div className="flex flex-col gap-2 p-4">

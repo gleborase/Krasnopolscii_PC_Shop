@@ -3,8 +3,8 @@ import { formatPrice } from "../../../utils/formatPrice";
 
 const statusColors = {
   "Выполнен": "bg-emerald-400",
-  "В обработке": "bg-amber-400",
-  "Ожидает оплаты": "bg-orange-300",
+  "В обработке": "bg-sky-400",
+  "Ожидает оплаты": "bg-amber-400",
 };
 
 function StatusAmounts({ orders }) {
